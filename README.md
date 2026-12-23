@@ -1,4 +1,4 @@
-# StikSound
+# Stickazo
 
 Página para crear stickers con sonido para WhatsApp: subís una imagen, GIF o video, le ponés música
 (o dejás el sonido del video) y descargás un MP4 de 512×512 que WhatsApp convierte en sticker.

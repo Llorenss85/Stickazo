@@ -9,7 +9,7 @@ const api: Connect.NextHandleFunction = async (req, res, next) => {
 
 /** La misma API de enlaces que usa el servidor de producción, dentro de Vite. */
 const enlaces: Plugin = {
-  name: 'stiksound-enlaces',
+  name: 'stickazo-enlaces',
   configureServer: (servidor) => void servidor.middlewares.use(api),
   configurePreviewServer: (servidor) => void servidor.middlewares.use(api),
 }

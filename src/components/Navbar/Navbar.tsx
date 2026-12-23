@@ -24,7 +24,7 @@ interface Props {
 function NavigationBar({ creados, abierta, alVolver, alNuevo, alGuia, alElegir }: Props) {
   return (
     <aside className={`${styles.lateral} ${abierta ? styles.abierta : ''}`}>
-      <h1 className={styles.marca}><img src="/favicon.svg" alt="" width="32" height="32" />StikSound</h1>
+      <h1 className={styles.marca}><img src="/favicon.svg" alt="" width="32" height="32" />Stickazo</h1>
       <nav aria-label="Principal">
         {alVolver && <button className={`${styles.fila} ${styles.soloCelular}`} onClick={alVolver}>
           <span className={styles.avatar}><Icono nombre="sticker" /></span>
@@ -53,7 +53,7 @@ function NavigationBar({ creados, abierta, alVolver, alNuevo, alGuia, alElegir }
             </li>
           ))}
         </ul>}
-      <p className={styles.pie}>StikSound es independiente: no está afiliado a WhatsApp ni a Meta.</p>
+      <p className={styles.pie}>Stickazo es independiente: no está afiliado a WhatsApp ni a Meta.</p>
     </aside>
   )
 }

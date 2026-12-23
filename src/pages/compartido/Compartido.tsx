@@ -33,11 +33,11 @@ function Compartido() {
   return (
     <main className={styles.pagina}>
       <div className={styles.tarjeta}>
-        <h1><img src="/favicon.svg" alt="" width="32" height="32" />StikSound</h1>
+        <h1><img src="/favicon.svg" alt="" width="32" height="32" />Stickazo</h1>
         {error ? <p role="alert">{error}</p> : !url ? <p role="status">Cargando el sticker…</p> : <>
           <p>Te mandaron un sticker con sonido. Tocalo para escucharlo.</p>
           <Sticker url={url} />
-          <button className="boton principal" onClick={() => { descargar(url, 'sticker-stiksound.mp4'); setGuia(true) }}><Icono nombre="bajar" tam={20} />Descargar</button>
+          <button className="boton principal" onClick={() => { descargar(url, 'sticker-stickazo.mp4'); setGuia(true) }}><Icono nombre="bajar" tam={20} />Descargar</button>
         </>}
         <Link className="boton" to="/">Crear el mío</Link>
       </div>

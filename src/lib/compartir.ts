@@ -37,7 +37,7 @@ export async function traerSticker(id: string) {
 export async function mandarPorWhatsApp(video: File, url: string): Promise<'compartido' | 'cancelado' | 'adjuntar'> {
   // En tu computadora la dirección es localhost y no le sirve a nadie más.
   const invitacion = esLocal() ? '' : ` Podés hacer el tuyo acá: ${location.origin}`
-  const text = `¡Hola! Hice este video en StikSound para usarlo como sticker con sonido.${invitacion}`
+  const text = `¡Hola! Hice este video en Stickazo para usarlo como sticker con sonido.${invitacion}`
   if (navigator.canShare?.({ files: [video], text })) {
     try {
       await navigator.share({ files: [video], text })

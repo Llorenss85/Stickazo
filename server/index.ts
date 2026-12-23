@@ -33,4 +33,4 @@ createServer(async (req, res) => {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' })
     res.end('No encontrado')
   }
-}).listen(PUERTO, () => console.log(`StikSound en http://localhost:${PUERTO}`))
+}).listen(PUERTO, () => console.log(`Stickazo en http://localhost:${PUERTO}`))

@@ -180,7 +180,7 @@ function Home() {
         <header className={styles.cabecera}>
           <button className={styles.volver} onClick={() => setEnLista(true)} aria-label="Ver el menú y tus stickers"><Icono nombre="volver" /></button>
           <img src="/favicon.svg" alt="" width="40" height="40" />
-          <div><strong>StikSound</strong><small>{ocupado ? 'creando tu sticker…' : 'stickers con sonido'}</small></div>
+          <div><strong>Stickazo</strong><small>{ocupado ? 'creando tu sticker…' : 'stickers con sonido'}</small></div>
           <button className={styles.ayuda} onClick={() => setGuia('ayuda')} aria-label="Cómo ponerlo en WhatsApp"><Icono nombre="ayuda" /></button>
         </header>
 
@@ -292,7 +292,7 @@ function Resultado({ creado, enlaces, alDescargar, alNuevo }: ResultadoProps) {
   const [enlace, setEnlace] = useState('')
   const [aviso, setAviso] = useState('')
   const [subiendo, setSubiendo] = useState(false)
-  const archivo = new File([creado.blob], `${creado.nombre}-stiksound.mp4`, { type: 'video/mp4' })
+  const archivo = new File([creado.blob], `${creado.nombre}-stickazo.mp4`, { type: 'video/mp4' })
 
   async function copiar(url: string) {
     try {
