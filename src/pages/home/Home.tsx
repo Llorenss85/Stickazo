@@ -5,12 +5,12 @@ import Barra from '../../components/Barra/Barra'
 import Guia from '../../components/Guia/Guia'
 import Icono from '../../components/Icono/Icono'
 import Sticker from '../../components/Sticker/Sticker'
-import { crearEnlace, descargar, esLocal, hayEnlaces } from '../../lib/compartir'
+import { crearEnlace, descargar, esLocal, hayEnlaces, mandarPorWhatsApp } from '../../lib/compartir'
 import { crearSticker, ErrorSticker, leerMedio, leerMusica, MAX_SEGUNDOS, type Encuadre, type Medio, type Musica } from '../../lib/sticker'
 import styles from './Home.module.css'
 
 const ACEPTA_MEDIO = {
-  'image/*': ['.jpg', '.jpeg', '.png', '.webp', '.gif', '.heic'],
+  'image/*': ['.jpg', '.jpeg', '.png', '.webp', '.gif', '.heic', '.heif', '.avif', '.bmp', '.svg', '.jfif'],
   'video/*': ['.mp4', '.mov', '.webm', '.mkv', '.m4v'],
 }
 const ACEPTA_MUSICA = { 'audio/*': ['.mp3', '.m4a', '.wav', '.ogg', '.opus', '.aac', '.flac'] }
@@ -144,7 +144,7 @@ function Home() {
       requestAnimationFrame(() => irA(id))
     } catch (e) {
       console.error(e)
-      setError(mensajeDe(e, 'No pude crear el sticker. Probá con otro archivo o con menos segundos.'))
+      setError(mensajeDe(e, 'Algo falló al crear el sticker. Tus archivos siguen acá: tocá «Crear sticker» de nuevo.'))
     }
     setAvance(null)
   }
@@ -190,8 +190,7 @@ function Home() {
             <section className={styles.entra}>
               <p>¡Hola! Mandame una <b>imagen</b>, un <b>GIF</b> o un <b>video</b> y lo hacemos sticker con sonido.</p>
               {!medio && <ImageUploader titulo="Elegí una imagen o un video" ayuda="También podés arrastrarlo hasta acá" icono="imagen"
-                acepta={ACEPTA_MEDIO} cargando={abriendo === 'medio' || ocupado} alElegir={elegirMedio}
-                alRechazar={() => setError('Ese archivo no sirve acá. Elegí una imagen, un GIF o un video.')} />}
+                acepta={ACEPTA_MEDIO} cargando={abriendo === 'medio' || ocupado} alElegir={elegirMedio} />}
             </section>
 
             {medio && <section className={styles.sale}>
@@ -219,7 +218,7 @@ function Home() {
                   aria-pressed={fondo === color} onClick={() => setFondo(color)} />)}
               </div>
               <ImageUploader compacto titulo="Cambiar" ayuda="" icono="imagen" acepta={ACEPTA_MEDIO} cargando={abriendo === 'medio' || ocupado}
-                alElegir={elegirMedio} alRechazar={() => setError('Ese archivo no sirve acá. Elegí una imagen, un GIF o un video.')} />
+                alElegir={elegirMedio} />
             </section>}
 
             {medio && <section className={styles.entra}>
@@ -235,8 +234,7 @@ function Home() {
               </> : <p>Buenísimo. Ahora mandame la música o el sonido.</p>}
               {!musica && <ImageUploader titulo={medio.tieneSonido ? 'Agregá tu música' : 'Elegí tu música'}
                 ayuda={hayVideo ? 'Es opcional: MP3, M4A, WAV, OGG' : 'MP3, M4A, WAV, OGG o una nota de voz'} icono="musica"
-                acepta={ACEPTA_MUSICA} cargando={abriendo === 'musica' || ocupado} alElegir={elegirMusica}
-                alRechazar={() => setError('Ese archivo no es un audio. Probá con MP3, M4A, WAV u OGG.')} />}
+                acepta={ACEPTA_MUSICA} cargando={abriendo === 'musica' || ocupado} alElegir={elegirMusica} />}
             </section>}
 
             {medio && musica && <section className={styles.sale}>
@@ -251,7 +249,7 @@ function Home() {
                 max={100} paso={5} actual={volumenMusica} alCambiar={setVolumenMusica} />
               <div className={styles.opciones}>
                 <ImageUploader compacto titulo="Cambiar" ayuda="" icono="musica" acepta={ACEPTA_MUSICA} cargando={abriendo === 'musica' || ocupado}
-                  alElegir={elegirMusica} alRechazar={() => setError('Ese archivo no es un audio. Probá con MP3, M4A, WAV u OGG.')} />
+                  alElegir={elegirMusica} />
                 <button onClick={quitarMusica}>Quitar</button>
               </div>
             </section>}
@@ -289,7 +287,6 @@ function Resultado({ creado, enlaces, alDescargar, alNuevo }: ResultadoProps) {
   const [aviso, setAviso] = useState('')
   const [subiendo, setSubiendo] = useState(false)
   const archivo = new File([creado.blob], `${creado.nombre}-stiksound.mp4`, { type: 'video/mp4' })
-  const puedeCompartir = !!navigator.canShare?.({ files: [archivo] })
 
   async function copiar(url: string) {
     try {
@@ -298,6 +295,11 @@ function Resultado({ creado, enlaces, alDescargar, alNuevo }: ResultadoProps) {
     } catch {
       setAviso('Copialo desde el cuadro de arriba.')
     }
+  }
+
+  async function mandar() {
+    const como = await mandarPorWhatsApp(archivo, creado.url)
+    if (como === 'adjuntar') setAviso('Te descargué el video y abrí WhatsApp con el mensaje escrito. Elegí el chat y arrastrá el video ahí.')
   }
 
   async function generar() {
@@ -320,16 +322,16 @@ function Resultado({ creado, enlaces, alDescargar, alNuevo }: ResultadoProps) {
       <section className={styles.entra}>
         <p>¡Quedó! Tocalo para escucharlo. Pesa {Math.max(1, Math.round(creado.blob.size / 1024))} KB.</p>
         <div className={styles.acciones}>
-          <button className="boton principal" onClick={() => { descargar(creado.url, archivo.name); alDescargar() }}><Icono nombre="bajar" tam={20} />Descargar</button>
+          <button className="boton principal" onClick={() => void mandar()}><Icono nombre="enviar" tam={20} />Mandar por WhatsApp</button>
+          <button className="boton" onClick={() => { descargar(creado.url, archivo.name); alDescargar() }}><Icono nombre="bajar" tam={20} />Descargar</button>
           {enlaces && !enlace && <button className="boton" onClick={generar} disabled={subiendo}><Icono nombre="enlace" tam={20} />{subiendo ? 'Creando enlace…' : 'Crear enlace'}</button>}
-          {puedeCompartir && <button className="boton" onClick={() => void navigator.share({ files: [archivo] }).catch(() => {})}><Icono nombre="enviar" tam={20} />Compartir video</button>}
           <button className="boton" onClick={alNuevo}><Icono nombre="mas" tam={20} />Hacer otro</button>
         </div>
         {enlaces && !enlace && <small className={styles.tenue}>El enlace sube el sticker al servidor por 7 días. Lo ve cualquiera que lo tenga.</small>}
         {enlace && <div className={styles.enlace}>
           <input readOnly value={enlace} aria-label="Enlace del sticker" onFocus={(e) => e.target.select()} />
           <button className="boton" onClick={() => void copiar(enlace)}>Copiar</button>
-          <a className="boton" target="_blank" rel="noreferrer" href={`https://wa.me/?text=${encodeURIComponent(`Mirá este sticker con sonido: ${enlace}`)}`}>Mandar por WhatsApp</a>
+          <a className="boton" target="_blank" rel="noreferrer" href={`https://wa.me/?text=${encodeURIComponent(`Mirá este sticker con sonido: ${enlace}`)}`}>Mandar enlace</a>
         </div>}
         {enlace && esLocal() && <small className={styles.tenue}>Ojo: como la página corre en tu computadora, este enlace solo abre acá. Va a andar para todos cuando la publiques.</small>}
         <p role="status" className={styles.tenue}>{aviso}</p>

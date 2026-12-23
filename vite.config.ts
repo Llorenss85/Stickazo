@@ -22,6 +22,6 @@ export default defineConfig({
     enlaces,
   ],
   // Se cargan recién al usarlas; sin esto Vite recarga la página la primera vez.
-  optimizeDeps: { include: ['mediabunny', '@mediabunny/aac-encoder'] },
+  optimizeDeps: { include: ['mediabunny', '@mediabunny/aac-encoder', 'heic-to'] },
   server: { watch: { ignored: ['**/data/**', '**/_version_anterior/**'] } },
 })

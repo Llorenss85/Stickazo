@@ -11,16 +11,18 @@ interface Props {
   compacto?: boolean
   cargando?: boolean
   alElegir: (archivo: File) => void
-  alRechazar: () => void
 }
 
-function ImageUploader({ titulo, ayuda, icono, acepta, compacto, cargando, alElegir, alRechazar }: Props) {
+function ImageUploader({ titulo, ayuda, icono, acepta, compacto, cargando, alElegir }: Props) {
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     accept: acepta,
     multiple: false,
     disabled: cargando,
-    onDropAccepted: ([archivo]) => alElegir(archivo),
-    onDropRejected: alRechazar,
+    // Aunque la extensión sea rara lo intentamos igual: después se mira el contenido.
+    onDrop: ([aceptado], rechazados) => {
+      const archivo = aceptado ?? rechazados[0]?.file
+      if (archivo) alElegir(archivo)
+    },
   })
   return (
     <div {...getRootProps({

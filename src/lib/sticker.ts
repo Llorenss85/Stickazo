@@ -1,4 +1,5 @@
 import type { Input } from 'mediabunny'
+import { prepararImagen, tipoReal } from './imagen'
 
 export const LADO = 512
 export const MAX_SEGUNDOS = 5
@@ -49,14 +50,12 @@ async function conInput<T>(archivo: File, usar: (input: Input) => Promise<T>) {
   }
 }
 
-export async function leerMedio(archivo: File): Promise<Medio> {
+export async function leerMedio(original: File): Promise<Medio> {
+  const archivo = new File([original], original.name, { type: await tipoReal(original) })
   if (!archivo.type.startsWith('video/')) {
-    try {
-      ;(await createImageBitmap(archivo)).close()
-    } catch {
-      throw new ErrorSticker('No pude abrir esa imagen. Probá con JPG, PNG, WebP o GIF.')
-    }
-    return { archivo, url: URL.createObjectURL(archivo), tipo: 'imagen', duracion: 0, tieneSonido: false }
+    const imagen = await prepararImagen(archivo).catch(() => null)
+    if (!imagen) throw new ErrorSticker('Esa imagen está dañada o tiene un formato raro. Si es la única que tenés, abrila, sacale una captura de pantalla y subí la captura.')
+    return { archivo: imagen, url: URL.createObjectURL(imagen), tipo: 'imagen', duracion: 0, tieneSonido: false }
   }
   const datos = await conInput(archivo, async (input) => {
     const video = await input.getPrimaryVideoTrack()
@@ -145,7 +144,13 @@ async function* cuadrosDeImagen(archivo: File, tiempos: number[], dibujar: Dibuj
         for (const t of tiempos) {
           while (hasta <= t + 1e-6) {
             indice = (indice + 1) % total
-            const { image } = await decodificador.decode({ frameIndex: indice })
+            const cuadro = await decodificador.decode({ frameIndex: indice }).catch(() => null)
+            if (!cuadro) {
+              // Cuadro dañado: dejamos el anterior en vez de perder todo el sticker.
+              hasta += 0.1
+              continue
+            }
+            const { image } = cuadro
             hasta += Math.max(image.duration ?? 100_000, 20_000) / 1e6
             dibujar(image, image.displayWidth, image.displayHeight)
             image.close()
