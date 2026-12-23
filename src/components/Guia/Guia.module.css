@@ -1,0 +1,19 @@
+.guia { width: min(520px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 0; border-radius: 20px; background: var(--panel); color: var(--texto); box-shadow: 0 16px 48px rgb(0 0 0 / 0.3); }
+.guia::backdrop { background: rgb(0 0 0 / 0.5); }
+.caja { padding: 22px; }
+.caja header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.caja h2 { font-size: 1.25rem; line-height: 1.25; text-wrap: balance; padding-top: 8px; }
+.cerrar { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; color: var(--suave); }
+.cerrar:hover { background: var(--hundido); }
+.sistemas { display: flex; gap: 8px; margin: 14px 0 20px; }
+.sistemas button { min-height: 44px; padding: 0 18px; border-radius: 22px; border: 1px solid var(--borde); color: var(--suave); font-weight: 500; }
+.sistemas button[aria-pressed='true'] { background: var(--verde-suave); color: var(--texto); border-color: transparent; }
+.pasos { display: grid; gap: 16px; counter-reset: paso; }
+.pasos li { display: flex; gap: 14px; counter-increment: paso; }
+.pasos h3::before { content: counter(paso) '. '; }
+.pasos h3 { font-size: 1rem; font-weight: 600; }
+.pasos p { color: var(--suave); font-size: 0.9063rem; }
+.icono { display: grid; place-items: center; width: 42px; height: 42px; flex: none; border-radius: 50%; background: var(--verde-suave); color: var(--verde); }
+.nota { margin-top: 20px; padding: 14px; border-radius: 12px; background: var(--hundido); font-size: 0.875rem; }
+/* En pantalla de celular ya estás en el teléfono: el paso se va y la numeración se corre sola. */
+@media (max-width: 820px) { .pasos .soloCompu { display: none; } }

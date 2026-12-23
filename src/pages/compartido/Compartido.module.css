@@ -1,0 +1,4 @@
+.pagina { min-height: 100dvh; display: grid; place-items: center; padding: 16px; position: relative; isolation: isolate; background: var(--chat); }
+.pagina::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--dibujo); mask: url('/fondo.svg') 0 0 / 300px; opacity: 0.55; }
+.tarjeta { display: grid; justify-items: center; gap: 16px; width: min(380px, 100%); padding: 24px; border-radius: 20px; text-align: center; background: var(--entra); box-shadow: var(--sombra); }
+.tarjeta h1 { display: flex; align-items: center; gap: 10px; font-size: 1.25rem; color: var(--marca); }

@@ -1,0 +1,15 @@
+.fondo_navbar{
+    background-color:#6E00B3;
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    justify-content: space-around;
+}
+
+.color_basic{
+    color: aliceblue;
+    background-color: none;
+}
+.contenedor_accioens{
+    margin-right:55px ;
+}

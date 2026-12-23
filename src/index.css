@@ -1,0 +1,45 @@
+:root {
+  color-scheme: light dark;
+  --marca: light-dark(#6e00b3, #c8a2e8);
+  --app: light-dark(#f7f5f3, #1d1f1f);
+  --panel: light-dark(#ffffff, #161717);
+  --chat: light-dark(#f5f1eb, #161717);
+  --dibujo: light-dark(#cfc4b4, #2b2d2d);
+  --entra: light-dark(#ffffff, #242626);
+  --sale: light-dark(#d9fdd3, #144d37);
+  --hundido: light-dark(#f6f5f4, #2e3030);
+  --borde: light-dark(#e2dfdb, #333636);
+  --texto: light-dark(#0a0a0a, #f5f5f5);
+  --suave: light-dark(#5b6166, #aeb4b7);
+  --verde: light-dark(#008069, #21c063);
+  --sobre-verde: light-dark(#ffffff, #07150d);
+  --verde-suave: light-dark(#d9fdd3, #103529);
+  --error: light-dark(#b3261e, #ffb4ab);
+  --sombra: 0 1px 1px rgb(0 0 0 / 0.13);
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--texto);
+  background: var(--app);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, ol, ul { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; }
+button:disabled { cursor: not-allowed; }
+svg { flex: none; display: block; }
+:focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+input[type='range'] { width: 100%; accent-color: var(--verde); margin: 0; height: 24px; }
+
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 8px 18px; border-radius: 24px; font-weight: 600; font-size: 0.9375rem;
+  color: var(--verde); border: 1px solid var(--borde); background: var(--panel); text-decoration: none;
+}
+.boton:hover:not(:disabled) { background: var(--hundido); }
+.boton.principal { background: var(--verde); border-color: transparent; color: var(--sobre-verde); }
+.boton.principal:hover:not(:disabled) { background: var(--verde); filter: brightness(1.08); }
+.boton:disabled { opacity: 0.5; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

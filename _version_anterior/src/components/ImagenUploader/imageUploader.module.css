@@ -1,0 +1,12 @@
+.contenedor{
+    min-width: 500px;
+    padding-left: 15px;
+}
+.contenedor_fondo{
+
+    margin: 15px;
+
+}
+.contenedor_fondo :global(.filepond--panel-root) {
+    background-color: #C8A2E8;
+}
