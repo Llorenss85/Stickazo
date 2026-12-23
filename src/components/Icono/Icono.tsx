@@ -14,6 +14,7 @@ const TRAZOS = {
   video: 'M4 6h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Zm11 5 6-3.500v9L15 13',
   reloj: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-14v5l3 2',
   volver: 'M20 12H4m0 0 6-6m-6 6 6 6',
+  flechaAbajo: 'M6 9.500l6 6 6-6',
   play: 'M7 5v14l12-7L7 5Z',
   pausa: 'M8 5v14M16 5v14',
 }

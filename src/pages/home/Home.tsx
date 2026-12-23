@@ -7,6 +7,7 @@ import Icono from '../../components/Icono/Icono'
 import Sticker from '../../components/Sticker/Sticker'
 import { crearEnlace, descargar, esLocal, hayEnlaces, mandarPorWhatsApp } from '../../lib/compartir'
 import { crearSticker, ErrorSticker, leerMedio, leerMusica, MAX_SEGUNDOS, type Encuadre, type Medio, type Musica } from '../../lib/sticker'
+import { useMensajesNuevos } from '../../lib/useMensajesNuevos'
 import styles from './Home.module.css'
 
 const ACEPTA_MEDIO = {
@@ -39,6 +40,7 @@ function Home() {
   const video = useRef<HTMLVideoElement>(null)
   const audio = useRef<HTMLAudioElement>(null)
   const chat = useRef<HTMLDivElement>(null)
+  const { sinVer, abajo, bajar } = useMensajesNuevos(chat)
   const fin = useRef<ReturnType<typeof setTimeout>>(undefined)
 
   useEffect(() => { void hayEnlaces().then(setEnlaces) }, [])
@@ -141,7 +143,6 @@ function Home() {
       const nombre = medio.archivo.name.replace(/\.[^.]+$/, '') || 'sticker'
       const hora = new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })
       setCreados((previos) => [...previos, { id, nombre, blob, url: URL.createObjectURL(blob), duracion, hora }])
-      requestAnimationFrame(() => irA(id))
     } catch (e) {
       console.error(e)
       setError(mensajeDe(e, 'Algo falló al crear el sticker. Tus archivos siguen acá: tocá «Crear sticker» de nuevo.'))
@@ -187,13 +188,13 @@ function Home() {
           <fieldset className={styles.mensajes} disabled={ocupado}>
             <legend className="oculto">Crear un sticker</legend>
 
-            <section className={styles.entra}>
+            <section data-mensaje className={styles.entra}>
               <p>¡Hola! Mandame una <b>imagen</b>, un <b>GIF</b> o un <b>video</b> y lo hacemos sticker con sonido.</p>
               {!medio && <ImageUploader titulo="Elegí una imagen o un video" ayuda="También podés arrastrarlo hasta acá" icono="imagen"
                 acepta={ACEPTA_MEDIO} cargando={abriendo === 'medio' || ocupado} alElegir={elegirMedio} />}
             </section>
 
-            {medio && <section className={styles.sale}>
+            {medio && <section data-mensaje className={styles.sale}>
               <div className={styles.vista} style={{ background: fondo }}>
                 {medio.tipo === 'video'
                   ? <video ref={video} src={medio.url} muted playsInline preload="auto" style={{ objectFit: encuadre === 'completo' ? 'contain' : 'cover' }} />
@@ -221,7 +222,7 @@ function Home() {
                 alElegir={elegirMedio} />
             </section>}
 
-            {medio && <section className={styles.entra}>
+            {medio && <section data-mensaje className={styles.entra}>
               {medio.tieneSonido ? <>
                 <p>Tu video ya tiene sonido. Podés bajarlo o sacarlo, y sumarle música.</p>
                 <Barra icono="video" titulo="Volumen del video" valor={volumenVideo ? `${volumenVideo} %` : 'Sin sonido'}
@@ -237,7 +238,7 @@ function Home() {
                 acepta={ACEPTA_MUSICA} cargando={abriendo === 'musica' || ocupado} alElegir={elegirMusica} />}
             </section>}
 
-            {medio && musica && <section className={styles.sale}>
+            {medio && musica && <section data-mensaje className={styles.sale}>
               <div className={styles.pista}>
                 <button className={styles.play} onClick={escuchar} disabled={!listo} aria-label={escuchando ? 'Pausar' : 'Escuchar cómo queda'}>
                   <Icono nombre={escuchando ? 'pausa' : 'play'} />
@@ -254,7 +255,7 @@ function Home() {
               </div>
             </section>}
 
-            {medio && musica && tope > 1 && <section className={styles.entra}>
+            {medio && musica && tope > 1 && <section data-mensaje className={styles.entra}>
               <Barra icono="reloj" titulo="¿Cuánto dura?" valor={`${duracion} s`} min={1} max={Math.floor(tope * 10) / 10} paso={0.1}
                 actual={duracion} alCambiar={(v) => { parar(); setSegundos(v) }} />
               <small className={styles.tenue}>Hasta 5 segundos, para que WhatsApp no te lo corte.</small>
@@ -265,6 +266,11 @@ function Home() {
         </div>
 
         <footer className={styles.barra}>
+          {(sinVer > 0 || !abajo) && <button className={`${styles.flecha} ${sinVer ? styles.conNuevos : ''}`} onClick={bajar}
+            aria-label={sinVer ? `Ver ${sinVer} ${sinVer === 1 ? 'mensaje nuevo' : 'mensajes nuevos'}` : 'Ir al final del chat'}>
+            {sinVer > 0 && <><b>{sinVer}</b><span>{sinVer === 1 ? 'Mensaje nuevo' : 'Mensajes nuevos'}</span></>}
+            <Icono nombre="flechaAbajo" />
+          </button>}
           {error && <p className={styles.error} role="alert">{error}</p>}
           <div className={styles.redactar}>
             <p className={styles.estado} role="status">
@@ -317,9 +323,9 @@ function Resultado({ creado, enlaces, alDescargar, alNuevo }: ResultadoProps) {
 
   return (
     <div className={styles.resultado} id={`sticker-${creado.id}`}>
-      <Sticker url={creado.url} />
+      <div data-mensaje><Sticker url={creado.url} /></div>
       <time className={styles.hora}>{creado.hora}</time>
-      <section className={styles.entra}>
+      <section data-mensaje className={styles.entra}>
         <p>¡Quedó! Tocalo para escucharlo. Pesa {Math.max(1, Math.round(creado.blob.size / 1024))} KB.</p>
         <div className={styles.acciones}>
           <button className="boton principal" onClick={() => void mandar()}><Icono nombre="enviar" tam={20} />Mandar por WhatsApp</button>
@@ -328,14 +334,17 @@ function Resultado({ creado, enlaces, alDescargar, alNuevo }: ResultadoProps) {
           <button className="boton" onClick={alNuevo}><Icono nombre="mas" tam={20} />Hacer otro</button>
         </div>
         {enlaces && !enlace && <small className={styles.tenue}>El enlace sube el sticker al servidor por 7 días. Lo ve cualquiera que lo tenga.</small>}
-        {enlace && <div className={styles.enlace}>
+      </section>
+      {enlace && <section data-mensaje className={styles.entra}>
+        <p>Este es el enlace de tu sticker:</p>
+        <div className={styles.enlace}>
           <input readOnly value={enlace} aria-label="Enlace del sticker" onFocus={(e) => e.target.select()} />
           <button className="boton" onClick={() => void copiar(enlace)}>Copiar</button>
           <a className="boton" target="_blank" rel="noreferrer" href={`https://wa.me/?text=${encodeURIComponent(`Mirá este sticker con sonido: ${enlace}`)}`}>Mandar enlace</a>
-        </div>}
-        {enlace && esLocal() && <small className={styles.tenue}>Ojo: como la página corre en tu computadora, este enlace solo abre acá. Va a andar para todos cuando la publiques.</small>}
-        <p role="status" className={styles.tenue}>{aviso}</p>
-      </section>
+        </div>
+        {esLocal() && <small className={styles.tenue}>Ojo: como la página corre en tu computadora, este enlace solo abre acá. Va a andar para todos cuando la publiques.</small>}
+      </section>}
+      {aviso && <section data-mensaje key={aviso} className={styles.entra} role="status"><p>{aviso}</p></section>}
     </div>
   )
 }

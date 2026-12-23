@@ -15,6 +15,8 @@
 .entra, .sale { display: grid; gap: 12px; width: min(420px, 94%); padding: 12px; box-shadow: var(--sombra); overflow-wrap: anywhere; }
 .entra { background: var(--entra); border-radius: 2px 14px 14px 14px; }
 .sale { align-self: flex-end; background: var(--sale); border-radius: 14px 2px 14px 14px; }
+.chat [data-mensaje] { scroll-margin: 16px; animation: llega 0.22s ease-out; }
+@keyframes llega { from { opacity: 0; transform: translateY(8px); } }
 .tenue { color: var(--suave); font-size: 0.8125rem; }
 .tenue:empty { display: none; }
 
@@ -42,7 +44,11 @@
 .enlace { display: flex; flex-wrap: wrap; gap: 8px; }
 .enlace input { flex: 1 1 100%; min-width: 0; min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--borde); background: var(--hundido); }
 
-.barra { padding: 10px 16px 14px; }
+.barra { position: relative; padding: 10px 16px 14px; }
+.flecha { position: absolute; right: 20px; bottom: calc(100% + 6px); display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; height: 44px; padding: 0 10px; border-radius: 22px; background: var(--entra); color: var(--suave); box-shadow: 0 2px 8px rgb(0 0 0 / 0.3); font-size: 0.875rem; }
+.flecha:hover { color: var(--texto); }
+.conNuevos { color: var(--texto); font-weight: 500; }
+.flecha b { display: grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px; background: var(--verde); color: var(--sobre-verde); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
 .redactar { display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 30px; background: var(--entra); box-shadow: var(--sombra); }
 .estado { position: relative; flex: 1; min-width: 0; padding: 10px 16px; border-radius: 24px; overflow: hidden; color: var(--suave); font-variant-numeric: tabular-nums; }
 .estado span:last-child { position: relative; }
